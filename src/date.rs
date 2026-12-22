@@ -57,4 +57,14 @@ mod tests {
             assert_eq!(parse(bad), None, "{bad}");
         }
     }
+
+    #[test]
+    fn only_dates_after_the_build() {
+        let built = 1_797_900_000;
+        assert!(believable(built, built));
+        assert!(believable(built + 86_400, built));
+        assert!(!believable(built - 1, built));
+        assert!(!believable(946_684_800, built));
+        assert!(!believable(built + 20 * 365 * 86_400, built));
+    }
 }
