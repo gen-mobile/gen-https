@@ -1,6 +1,6 @@
 # gen-https
 
-The HTTPS client of [gen](https://github.com/chigichan24/gen), a mobile OS
+The HTTPS client of [gen](https://github.com/gen-mobile/gen), a mobile OS
 that generates what it needs. It is a Rust crate without `std`: it runs in
 gen's kernel, over any stream of bytes, and needs `alloc`, the date and
 randomness.
@@ -29,10 +29,10 @@ cargo run --example get -- https://example.com/
 
 A kernel gives it a `Stream` over its own TCP and registers a source of
 randomness with `getrandom` ("custom"). gen's is
-[kernel/src/net.rs](https://github.com/chigichan24/gen/blob/main/kernel/src/net.rs);
+[kernel/src/net.rs](https://github.com/gen-mobile/gen/blob/main/kernel/src/net.rs);
 how the user is asked about every server, and how the whole is checked on
 the wire, is in gen's
-[docs/network.md](https://github.com/chigichan24/gen/blob/main/docs/network.md).
+[docs/network.md](https://github.com/gen-mobile/gen/blob/main/docs/network.md).
 
 ## Checks
 

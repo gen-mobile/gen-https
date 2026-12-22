@@ -1,6 +1,6 @@
 //! gen's HTTPS client.
 //!
-//! HTTPS is the only protocol gen speaks to the outside (https://github.com/chigichan24/gen/blob/main/docs/network.md),
+//! HTTPS is the only protocol gen speaks to the outside (https://github.com/gen-mobile/gen/blob/main/docs/network.md),
 //! and this crate is the only code in gen that writes to a connection. It
 //! holds that line by construction:
 //!

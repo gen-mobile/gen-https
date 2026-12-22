@@ -4,10 +4,10 @@ version = "0.1.0"
 edition = "2024"
 license = "Apache-2.0"
 description = "gen's HTTPS client: TLS 1.3 with verified certificates, and nothing less"
-repository = "https://github.com/chigichan24/gen-https"
+repository = "https://github.com/gen-mobile/gen-https"
 publish = false
 
-# HTTPS over any byte stream, for a kernel without std (https://github.com/chigichan24/gen/blob/main/docs/network.md).
+# HTTPS over any byte stream, for a kernel without std (https://github.com/gen-mobile/gen/blob/main/docs/network.md).
 # There is no way to ask this crate for plaintext: a `Url` is https or it
 # does not parse, and `fetch` writes only TLS records to the stream.
 
