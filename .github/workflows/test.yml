@@ -1,0 +1,29 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Tests, and a build without std
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the bare-metal target
+        run: rustup target add aarch64-unknown-none
+      - name: Test
+        run: cargo test --locked
+      - name: Build without std
+        run: cargo build --locked --target aarch64-unknown-none
+
+  kani:
+    name: Kani (URLs)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Model-check, refusing vacuous harnesses
+        uses: model-checking/kani-github-action@v1
+        with:
+          working-directory: verify
+          command: ../tools/kani_check.py
